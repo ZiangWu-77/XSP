@@ -45,3 +45,6 @@ body.film-expanded{overflow:hidden}
 @media(max-width:760px){.cinematic-heading h1{font-size:clamp(1.875rem,4.8vw,2.4rem);line-height:1.22}.cinematic-credits .authors{font-size:1.0625rem;gap:7px 20px}.cinematic-credits{margin-top:23px}#film-seek{height:36px}}
 @media(min-width:561px) and (max-width:1100px){.cinematic-credits .authors{display:grid;grid-template-columns:repeat(3,max-content);gap:8px 32px}}
 @media(max-width:560px){.cinematic-credits .authors{display:grid;grid-template-columns:repeat(2,max-content);gap:7px 24px}}
+
+.header-paper{white-space:nowrap}.header-paper-short{display:none}
+@media(max-width:560px){.header-paper-long{display:none}.header-paper-short{display:inline}}
