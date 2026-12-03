@@ -1,7 +1,7 @@
-@font-face{font-family:XSPWordmark;src:url('assets/fonts/xsp-wordmark-semibold.woff2') format('woff2');font-weight:600;font-style:normal;font-display:swap}
-.hero-wordmark{font-family:XSPWordmark,Hanken,sans-serif;font-weight:600;font-style:normal;font-size:clamp(112px,12vw,160px);letter-spacing:.055em;line-height:1.05;padding:0;margin:13px 0 19px}
-.brand>span,.footer-inner>.brand{font-family:XSPWordmark,Hanken,sans-serif;font-weight:600;font-style:normal;letter-spacing:.045em}
-.site-header .brand{font-size:34px;letter-spacing:0;gap:10px}
+@font-face{font-family:XSPWordmark;src:url('assets/fonts/xsp-wordmark-russo.ttf') format('truetype');font-weight:400;font-style:normal;font-display:swap}
+.hero-wordmark{font-family:XSPWordmark,Hanken,sans-serif;font-weight:400;font-style:normal;font-size:clamp(112px,12vw,160px);letter-spacing:.025em;line-height:1.05;padding:0;margin:13px 0 19px}
+.brand>span,.footer-inner>.brand{font-family:XSPWordmark,Hanken,sans-serif;font-weight:400;font-style:normal;letter-spacing:.045em}
+.site-header .brand{font-size:31px;letter-spacing:0;gap:10px}
 .cinematic-heading h1{font-size:clamp(2rem,3.8vw,3.5rem);line-height:1.2;font-weight:500;max-width:1160px;letter-spacing:-.025em;text-wrap:balance}
 .cinematic-credits{margin-top:30px}
 .cinematic-credits .authors{font-size:1.1875rem;line-height:1.8;gap:5px 26px}
