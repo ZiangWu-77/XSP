@@ -35,7 +35,7 @@
  function play(){
   // Call play directly inside the click/key handler: keep audible playback
   // attached to its user gesture and leave all media requests to the browser.
-  report();film.preload='auto';
+  report(film.readyState<3?'Loading film…':'');film.preload='auto';
   if(film.error)film.load();
   if(film.ended)film.currentTime=0;
   film.play().catch(error=>{
@@ -43,7 +43,7 @@
    sync();
   });
  }
- function pause(){film.pause();sync();}
+ function pause(){film.pause();report();sync();}
  function togglePlayback(){if(film.paused)play();else pause();}
  function applyPendingSeek(){
   if(pendingSeek!==null&&film.readyState>=1){
@@ -59,6 +59,7 @@
  ['loadedmetadata','durationchange','timeupdate','play','pause','ended','volumechange','seeked'].forEach(event=>film.addEventListener(event,sync));
  film.addEventListener('loadedmetadata',applyPendingSeek);
  film.addEventListener('playing',()=>report());
+ film.addEventListener('waiting',()=>{if(!film.paused)report('Loading film…');});
  film.addEventListener('error',()=>report('The film could not load. Press Play to retry, or download the MP4 below.'));
  toggle.addEventListener('click',togglePlayback);
  film.addEventListener('click',()=>{screen.focus({preventScroll:true});togglePlayback();});
