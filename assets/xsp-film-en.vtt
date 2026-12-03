@@ -1,0 +1,52 @@
+WEBVTT
+
+00:00:00.550 --> 00:00:04.250
+These images come from models with roughly half the parameters.
+
+00:00:04.500 --> 00:00:08.763
+This is XSP: structural pruning, without recovery training.
+
+00:00:10.050 --> 00:00:14.616
+MiniMax H3 goes from thirty-three billion parameters to sixteen.
+
+00:00:14.866 --> 00:00:17.707
+Qwen Image goes from twenty billion to ten.
+
+00:00:18.967 --> 00:00:26.922
+First, we replace large modulation matrices with two low-rank factors, fitted to preserve the scales, shifts, and gates.
+
+00:00:28.175 --> 00:00:33.006
+Next, we remove entire attention heads and compact the remaining features.
+
+00:00:33.256 --> 00:00:35.594
+Slicing alone changes the outputs.
+
+00:00:36.883 --> 00:00:41.374
+On fixed calibration inputs, least squares refits the output projection.
+
+00:00:41.624 --> 00:00:47.277
+The retained features recover more of the reference output, without gradient-based fine-tuning.
+
+00:00:48.550 --> 00:00:52.083
+Feed-forward layers need different amounts of capacity.
+
+00:00:52.333 --> 00:00:57.409
+We rank channels, reconstruct each candidate width, and measure the error that remains.
+
+00:00:58.675 --> 00:01:06.678
+Dynamic programming compares those candidates across layers, minimizing their total measured error at an exact parameter budget.
+
+00:01:07.967 --> 00:01:15.315
+The same pruned structure also supports image editing, without editing-specific calibration or recovery training.
+
+00:01:16.592 --> 00:01:21.391
+Quantization can then reduce memory further, with no additional fine-tuning.
+
+00:01:21.641 --> 00:01:26.311
+Here, four-bit weights lower peak allocated memory by fifty-nine percent.
+
+00:01:27.592 --> 00:01:32.400
+Smaller dense models, built from pretrained weights and calibration statistics.
+
+00:01:32.650 --> 00:01:36.054
+Explore the original and pruned outputs, and look closely.
